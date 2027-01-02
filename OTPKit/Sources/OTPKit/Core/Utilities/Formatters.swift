@@ -16,8 +16,9 @@ class Formatters {
     /// `DateComponentsFormatter`) and rebuilds the cached `MeasurementFormatter`s
     /// whenever `Locale.current` changes — `MeasurementFormatter` snapshots
     /// `.autoupdatingCurrent` to a fixed locale on assignment rather than tracking
-    /// runtime locale changes. Tests can inject a fixed `Locale` or mutable provider
-    /// without touching shared state.
+    /// runtime locale changes. Tests can inject a fixed locale or a mutable provider.
+    /// Distance formatting reads the provider on each call. Each duration formatter
+    /// reads it only when first used and keeps that locale for its lifetime.
     private let localeProvider: (() -> Locale)?
 
     init(locale: Locale? = nil) {
